@@ -1,0 +1,36 @@
+# macOS
+.DS_Store
+
+# Editors
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Local environment files
+.env
+.env.*
+!.env.example
+
+# Kubernetes secrets and credentials
+*kubeconfig*
+*.key
+*.pem
+*.crt
+*.p12
+
+# Helm
+charts/*.tgz
+*.tgz
+
+# Generated and temporary files
+tmp/
+temp/
+.cache/
+*.log
+
+# Local tool output
+.terraform/
+terraform.tfstate
+terraform.tfstate.*
+*.tfplan
