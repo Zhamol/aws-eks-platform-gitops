@@ -75,8 +75,3 @@ Two controller pods are Running
 Helm release is deployed
 ServiceAccount contains the IRSA annotation
 IngressClass alb exists
-
-After saving, run only:
-
-
-cat platform/aws-load-balancer-controller/README.md
