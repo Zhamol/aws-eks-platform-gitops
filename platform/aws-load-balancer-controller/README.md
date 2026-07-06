@@ -45,8 +45,7 @@ ROLE_ARN=$(terraform -chdir=../aws-eks-platform-terraform/environments/dev \
   output -raw load_balancer_controller_role_arn)
 
 VPC_ID=$(terraform -chdir=../aws-eks-platform-terraform/environments/dev \
-  state show module.vpc.aws_vpc.main |
-  awk -F'"' '/^[[:space:]]*id[[:space:]]*=/{print $2}')
+  output -raw vpc_id)
 
 
 Install or upgrade
