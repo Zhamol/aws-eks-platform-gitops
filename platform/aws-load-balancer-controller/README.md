@@ -47,7 +47,10 @@ ROLE_ARN=$(terraform -chdir=../aws-eks-platform-terraform/environments/dev \
 VPC_ID=$(terraform -chdir=../aws-eks-platform-terraform/environments/dev \
   state show module.vpc.aws_vpc.main |
   awk -F'"' '/^[[:space:]]*id[[:space:]]*=/{print $2}')
+
+
 Install or upgrade
+
 helm upgrade --install aws-load-balancer-controller \
   eks/aws-load-balancer-controller \
   --version 3.4.0 \
@@ -57,7 +60,9 @@ helm upgrade --install aws-load-balancer-controller \
   --set-string "vpcId=${VPC_ID}" \
   --wait \
   --timeout 5m
+
 Verify
+
 kubectl get pods -n kube-system | grep load-balancer
 helm status aws-load-balancer-controller -n kube-system
 kubectl get serviceaccount aws-load-balancer-controller \
@@ -73,5 +78,5 @@ IngressClass alb exists
 
 After saving, run only:
 
-```bash
+
 cat platform/aws-load-balancer-controller/README.md
